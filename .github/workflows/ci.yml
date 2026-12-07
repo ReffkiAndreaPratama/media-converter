@@ -8,8 +8,9 @@ on:
 jobs:
   test:
     runs-on: windows-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Run self test
+      - name: Run smoke test (ffmpeg not required)
         shell: powershell
         run: powershell -ExecutionPolicy Bypass -File .\Test-Converter.ps1
